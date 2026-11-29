@@ -267,16 +267,17 @@ public final class MotionBlurGL {
 	}
 
 	/**
-	 * The smear: each pixel is the average of sixteen samples along the line it moved on since the last frame,
+	 * The smear: each pixel is the average of eight samples along the line it moved on since the last frame,
 	 * found by turning the pixel's view direction back by the camera's turn (see MotionBlurView). A little
-	 * noise per pixel moves the sixteen samples so they don't show as steps.
+	 * noise per pixel moves the eight samples so they don't show as steps.
 	 */
 	private static final String SMEAR = "uniform sampler2D Scene;\n"
 			+ "uniform mat3 ToLast;\n"
 			+ "uniform vec2 Tan;\n"
 			+ "uniform float Scale;\n"
 			+ "uniform float Radial;\n"
-			+ "const int SAMPLES = 16;\n"
+				+ "// Eight taps halve the post-process texture reads while preserving the smear.\n"
+				+ "const int SAMPLES = 8;\n"
 			+ "const float LONGEST = 0.25;\n"
 			+ "vec2 lastPosition(vec2 uv) {\n"
 			+ "  vec2 ndc = uv * 2.0 - 1.0;\n"

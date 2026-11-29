@@ -313,10 +313,11 @@ impl ArcticApp {
             .cape_key
             .as_deref()
             .and_then(|k| self.skin_texture(&ctx, k).map(|t| t.id_at(now)));
+        let motion_reduced = arctic_core::cosmetics::reduce_cape_motion();
         let pose = Pose {
             yaw: self.skins.yaw,
             pitch: self.skins.pitch,
-            swing: model::idle_swing(now),
+            swing: if motion_reduced { 0.0 } else { model::idle_swing(now) },
         };
         let wearing = self.cosmetic_models(&ctx, &worn_ids);
         let worn: Vec<model::Worn> = wearing
@@ -329,7 +330,7 @@ impl ArcticApp {
             })
             .collect();
         // Sculpted cosmetics play their idle animation (still, if the viewer froze motion).
-        let motion = (!arctic_core::cosmetics::reduce_cape_motion()).then_some(now);
+        let motion = (!motion_reduced).then_some(now);
         let worn_meshes: Vec<model::WornMesh> = wearing
             .meshes
             .iter()
@@ -357,7 +358,11 @@ impl ArcticApp {
                     pose,
                     camera,
                 );
-                ctx.request_repaint();
+                // An animated preview needs another frame; a frozen preview must not keep the
+                // whole launcher repainting at full speed while the user is idle.
+                if !motion_reduced {
+                    ctx.request_repaint();
+                }
             }
             None => {
                 let text = if self.skins.arctic_busy || self.skins.busy {

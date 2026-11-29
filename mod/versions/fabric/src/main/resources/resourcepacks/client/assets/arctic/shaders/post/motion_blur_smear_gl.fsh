@@ -14,7 +14,8 @@ layout(std140) uniform MotionBlurConfig {
     vec4 Params;
 };
 
-const int SAMPLES = 16;
+// Eight taps retain a smooth smear while halving the post-process texture reads.
+const int SAMPLES = 8;
 const float LONGEST = 0.25;
 
 vec2 lastPosition(vec2 at) {

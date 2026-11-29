@@ -21,14 +21,15 @@ public final class LightOverlay {
 	public static final int CROSSES = 1;
 	public static final int NUMBERS = 2;
 	public static final int MIN_RANGE = 4;
-	public static final int MAX_RANGE = 32;
+	/** Keep the opt-in overlay useful without allowing a very large game-thread scan. */
+	public static final int MAX_RANGE = 24;
 	public static final int DEFAULT_RANGE = 16;
 	/** Most cells kept (a huge open cave at the largest range). */
-	static final int MAX_CELLS = 24000;
+	static final int MAX_CELLS = 16000;
 	/** Most vertices drawn (30000 quads): the numbers of a huge cave stop here. */
-	static final int MAX_VERTICES = 120000;
+	static final int MAX_VERTICES = 80000;
 	/** How far above and below you is scanned. */
-	static final int MAX_VERTICAL = 12;
+	static final int MAX_VERTICAL = 8;
 	/** Game ticks between the end of a scan and the start of the next. */
 	static final int RESCAN_TICKS = 10;
 	/** Block distance the player may walk from the scan's center before it's rescanned around them at once. */
