@@ -25,6 +25,17 @@ jobs:
         with:
           targets: x86_64-pc-windows-msvc
 
+      - name: Install JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Build RICO Client pack
+        run: |
+          chmod +x mod/gradlew
+          python3 mod/build.py --jobs 2
+
       - name: Install cargo-xwin
         run: cargo install cargo-xwin --locked
 

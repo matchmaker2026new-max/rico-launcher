@@ -32,6 +32,7 @@ if (project.hasProperty('legacy_fabric')) {
 def evalCondition
 evalCondition = { String expr ->
 	if (expr == 'DEV') return project.findProperty('chatcopyDev') == 'true'
+	if (expr == 'DEV_SCENES') return project.findProperty('devScenes') == 'true'
 	if (expr.contains('||')) {
 		return expr.split(/\|\|/).any { evalCondition(it.trim()) }
 	}
