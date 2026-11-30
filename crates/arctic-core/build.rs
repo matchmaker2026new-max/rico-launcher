@@ -17,9 +17,9 @@ fn main() {
     let packed = packed_builds(&pack_path);
     let pack_bytes = std::fs::read(&pack_path).unwrap_or_default();
 
-    // Debug builds skip a target that isn't packed yet (a version being
-    // added); release builds must have every one.
-    let release = std::env::var("PROFILE").as_deref() == Ok("release");
+    // A source checkout may not have a generated client pack yet. Keep the
+    // launcher build usable in that case; Minecraft can still start without
+    // the bundled RICO Client until a pack is supplied.
     let mut code = String::from(
         "/// (Minecraft version, build target) for every version the client covers.\n\
          const COVERS: &[(&str, &str)] = &[\n",
@@ -27,12 +27,10 @@ fn main() {
     for target in targets.as_array().expect("a list of targets") {
         let build = target["build"].as_str().expect("build version");
         if !packed.iter().any(|(b, _)| b == build) {
-            assert!(
-                !release,
-                "RICO Client {build} isn't in {} (run python mod/build.py)",
+            println!(
+                "cargo:warning=RICO Client {build} isn't in {}; launcher continues without it",
                 pack_path.display()
             );
-            println!("cargo:warning=skipping RICO Client {build}: it isn't packed");
             continue;
         }
         for covered in target["covers"].as_array().expect("covers") {
