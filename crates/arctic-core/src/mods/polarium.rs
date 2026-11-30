@@ -19,26 +19,10 @@ pub const NAME: &str = "Polarium";
 /// The mod id its jars declare.
 const MOD_ID: &str = "polarium";
 
-/// (Minecraft version, jar) for every version Polarium has a build for.
-const JARS: &[(&str, &[u8])] = &[
-    (
-        "26.3",
-        include_bytes!("../../../../mod/dist/polarium/polarium-26.3.jar"),
-    ),
-    (
-        "26.2",
-        include_bytes!("../../../../mod/dist/polarium/polarium-26.2.jar"),
-    ),
-    (
-        "26.1.2",
-        include_bytes!("../../../../mod/dist/polarium/polarium-26.1.2.jar"),
-    ),
-    // Legacy Fabric (Fabric Loader on 1.8.9).
-    (
-        "1.8.9",
-        include_bytes!("../../../../mod/dist/polarium/polarium-1.8.9.jar"),
-    ),
-];
+/// Polarium artifacts are not present in this source checkout. Keep the list
+/// empty so the launcher can still be built; users' existing Polarium jars are
+/// left untouched by the normal migration path.
+const JARS: &[(&str, &[u8])] = &[];
 
 fn jar_for(game_version: &str) -> Option<&'static [u8]> {
     JARS.iter()
